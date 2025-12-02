@@ -9,11 +9,37 @@ bash
 git status
 
 ## Сделаем первый коммит (ВСЕ ОСТАЛЬНЫЕ КОМАНДЫ ДЕЛАЮТСЯ В BASH)
-git commit -m "Добавлены README и скрипт"
+git commit -m "Initial commit"
 
 ## Посмотрим историю коммитов
 git log --oneline
 
-## Поэксперементируем с ветками
+# Поэксперементируем с ветками
 
-# Создадим первую ветку
+## Создадим первую ветку
+git branch feature-experiment
+
+## Переключимся на неё
+git switch fethure-experiment
+
+## Внесем  изменения в файл
+echo "print('Новая функция!')" >> script.py
+
+## Зафиксируем изменения
+git add script.py
+git commit -m "Добавлена новая функция"
+
+## Посмотрим разницу между ветками
+git diff main..feature-experiment
+
+# Вернемся в основную ветку
+git checkout main
+
+# Теперь сольем изменения из experiment-feature в main
+git merge feature-axperiment -m
+
+# Посмотрим историю в удобном виде (график веток)
+git log --oneline --graph --all
+
+# Удалим ненужную ветку (так как она уже слита)
+git branch -d experiment-feature
